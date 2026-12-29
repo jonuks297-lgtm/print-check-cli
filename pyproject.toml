@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podcheck"
+description = "Paveikslėlių patikra ir paruošimas spaudai (print-on-demand)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = ["Pillow>=10.1"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+podcheck = "podcheck.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "podcheck.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
